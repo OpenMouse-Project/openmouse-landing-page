@@ -589,6 +589,7 @@ export const ja: Record<I18nKey, string> = {
   "chk.verdict.blocked": "Native only",
   "chk.verdict.unknown": "Unknown",
   "land.download": "ダウンロード",
+  "land.new": "新着",
   "land.bridgeKicker": "OPENMOUSE BRIDGE",
   "land.bridgeTitle": "ブラウザだけでは足りない？",
   "land.bridgeBody": "OpenMouse Bridge はパソコン用の小さな無料ヘルパーです。Windows で Razer マウスが再び使えるようになり、Firefox でも OpenMouse が動作し、ゲームの起動時に設定を自動で切り替えます。",

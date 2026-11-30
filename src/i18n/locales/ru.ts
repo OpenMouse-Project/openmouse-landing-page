@@ -587,6 +587,7 @@ export const ru: Record<I18nKey, string> = {
   "chk.verdict.blocked": "Native only",
   "chk.verdict.unknown": "Unknown",
   "land.download": "Скачать",
+  "land.new": "Новое",
   "land.bridgeKicker": "OPENMOUSE BRIDGE",
   "land.bridgeTitle": "Нужно больше, чем браузер?",
   "land.bridgeBody": "OpenMouse Bridge - небольшая бесплатная программа-помощник для вашего компьютера. Она возвращает поддержку мышей Razer в Windows, позволяет запускать OpenMouse в Firefox и автоматически меняет настройки при запуске игры.",

@@ -66,18 +66,32 @@
   transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .land-shell .land-nav-links a:hover { background: var(--surface-2); color: var(--text-1); }
+.land-shell .land-nav-new {
+  padding: 1px 6px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 10.5px; font-weight: 700; line-height: 1.5;
+}
+.land-shell .land-nav-end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.land-shell .land-nav-end .gh-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 8px; border-radius: var(--r-sm); color: var(--text-2);
+}
+.land-shell .land-nav-end .gh-link:hover { background: var(--surface-2); color: var(--text-1); }
+.land-shell .land-nav-end .gh-link > svg { width: 17px; height: 17px; }
+/* Like the page links, GitHub is left to the footer on narrow screens. */
+@media (max-width: 1079px) {
+  .land-shell .land-nav-end .gh-link { display: none; }
+}
 .land-shell .page-locale-select {
   height: 32px; padding: 0 28px 0 11px;
   border: 0; border-radius: var(--r-sm);
   background-color: transparent;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237f858d' stroke-width='1.6'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E"),
-    linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015));
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%237f858d' stroke-width='1.6'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 9px center, 0 0;
-  background-size: 11px, 100% 100%;
-  box-shadow: var(--btn-shadow);
-  color: var(--text-1);
+  background-position: right 9px center;
+  background-size: 11px;
+  color: var(--text-2);
   font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
 }
 .land-shell .page-locale-select:hover { background-color: var(--surface-2); border-color: transparent; }

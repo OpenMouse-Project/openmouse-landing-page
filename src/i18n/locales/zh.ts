@@ -589,6 +589,7 @@ export const zh: Record<I18nKey, string> = {
   "chk.verdict.blocked": "Native only",
   "chk.verdict.unknown": "Unknown",
   "land.download": "下载",
+  "land.new": "新",
   "land.bridgeKicker": "OPENMOUSE BRIDGE",
   "land.bridgeTitle": "浏览器还不够用？",
   "land.bridgeBody": "OpenMouse Bridge 是一个小巧的免费电脑助手。它让 Razer 鼠标在 Windows 上重新可用，让 OpenMouse 可以在 Firefox 中运行，并在游戏启动时自动切换你的设置。",

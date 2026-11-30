@@ -33,12 +33,17 @@ export function SiteNav({ locale, onLocale }: { locale: InterfaceLocale; onLocal
           <a href="/tools">{t(locale, "tools.nav")}</a>
           <a href="/blog">Blog</a>
           <a href="/faq">{t(locale, "land.faq")}</a>
-          <a href="/download">{t(locale, "land.download")}</a>
+          <a href="/download">
+            {t(locale, "land.download")}
+            <span className="land-nav-new">{t(locale, "land.new")}</span>
+          </a>
           <a href="/donate">{t(locale, "land.donate")}</a>
-          <GitHubLink locale={locale} />
         </nav>
-        <PageLocaleToggle locale={locale} onChange={onLocale} />
-        <a className="land-nav-cta" href={APP_URL}>{t(locale, "land.openApp")}</a>
+        <div className="land-nav-end">
+          <GitHubLink locale={locale} iconOnly />
+          <PageLocaleToggle locale={locale} onChange={onLocale} />
+          <a className="land-nav-cta" href={APP_URL}>{t(locale, "land.openApp")}</a>
+        </div>
       </div>
     </header>
   );
@@ -66,7 +71,7 @@ export function SiteFooter({ locale }: { locale: InterfaceLocale }): ReactNode {
           <nav className="land-footer-col" aria-label={t(locale, "foot.product")}>
             <h3>{t(locale, "foot.product")}</h3>
             <a href={APP_URL}>{t(locale, "land.openApp")}</a>
-            <a href="/download">{t(locale, "land.download")}<span className="land-footer-tag">{"Bridge"}</span></a>
+            <a href="/download">{t(locale, "land.download")}<span className="land-footer-tag">{"Desktop"}</span></a>
             <a href="/donate">{t(locale, "land.donate")}</a>
             <a href="https://docs.openmouse.app">{t(locale, "don.contribute")}</a>
           </nav>

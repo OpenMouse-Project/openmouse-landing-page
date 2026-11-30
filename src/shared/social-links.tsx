@@ -98,7 +98,7 @@ export function useGitHubStars(): number | null {
   return stars;
 }
 
-export function GitHubLink({ locale, className }: { locale: InterfaceLocale; className?: string }): ReactNode {
+export function GitHubLink({ locale, className, iconOnly }: { locale: InterfaceLocale; className?: string; iconOnly?: boolean }): ReactNode {
   const stars = useGitHubStars();
   return (
     <a
@@ -106,9 +106,9 @@ export function GitHubLink({ locale, className }: { locale: InterfaceLocale; cla
       href={GITHUB_URL}
       target="_blank"
       rel="noreferrer"
-      aria-label={stars === null ? undefined : `GitHub, ${tp(locale, "don.stars", { n: formatCount(stars) })}`}
+      aria-label={stars === null ? "GitHub" : `GitHub, ${tp(locale, "don.stars", { n: formatCount(stars) })}`}
     >
-      GitHub
+      {iconOnly ? <GitHubIcon /> : "GitHub"}
       {stars === null ? null : (
         <span className="gh-stars" aria-hidden="true">
           <StarIcon />
