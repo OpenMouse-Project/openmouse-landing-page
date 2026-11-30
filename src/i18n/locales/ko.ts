@@ -589,6 +589,7 @@ export const ko: Record<I18nKey, string> = {
   "chk.verdict.blocked": "Native only",
   "chk.verdict.unknown": "Unknown",
   "land.download": "다운로드",
+  "land.new": "신규",
   "land.bridgeKicker": "OPENMOUSE BRIDGE",
   "land.bridgeTitle": "브라우저만으로는 부족하신가요?",
   "land.bridgeBody": "OpenMouse Bridge는 컴퓨터용 작은 무료 도우미입니다. Windows에서 Razer 마우스를 다시 사용할 수 있게 하고, Firefox에서도 OpenMouse를 쓸 수 있게 하며, 게임이 실행되면 설정을 자동으로 바꿔 줍니다.",

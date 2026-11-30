@@ -14,6 +14,9 @@ import { detectOs } from "../../shared/detect-os";
 import { AsciiField } from "../home/ascii-field";
 import { AsciiLine } from "./ascii-line";
 
+const DESKTOP_RELEASES_URL = "https://github.com/OpenMouse-Project/Desktop/releases/latest";
+const DESKTOP_WINDOWS_URL = `${DESKTOP_RELEASES_URL}/download/OpenMouseDesktopSetup.exe`;
+const DESKTOP_MAC_URL = `${DESKTOP_RELEASES_URL}/download/OpenMouse.dmg`;
 const BRIDGE_RELEASES_URL = "https://github.com/OpenMouse-Project/OpenMouse-Bridge/releases/latest";
 const BRIDGE_WINDOWS_URL = `${BRIDGE_RELEASES_URL}/download/OpenMouse-Bridge-windows-x64-setup.exe`;
 const BRIDGE_MAC_URL = `${BRIDGE_RELEASES_URL}/download/OpenMouse-Bridge-macos-universal.dmg`;
@@ -97,10 +100,6 @@ function CardIcon({ path }: { path: string }): ReactNode {
   );
 }
 
-/* Window chrome with a cursor: the web app needs no install. */
-const ICON_BROWSER =
-  "M3 9.5h18M5.9 6.4h.01M8.6 6.4h.01M6 4.5h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-9a3 3 0 0 1 3-3Z";
-
 /* A monitor on a stand: OpenMouse as a standalone app. */
 const ICON_DESKTOP =
   "M3.4 5.2h17.2a1.6 1.6 0 0 1 1.6 1.6v8.4a1.6 1.6 0 0 1-1.6 1.6H3.4a1.6 1.6 0 0 1-1.6-1.6V6.8a1.6 1.6 0 0 1 1.6-1.6ZM8.6 21h6.8M12 16.8V21";
@@ -143,6 +142,56 @@ function LinuxInstallCommand(): ReactNode {
         </button>
       </div>
     </div>
+  );
+}
+
+/** Desktop app downloads. Releases cover Windows and Apple Silicon Macs; there is no Linux build. */
+function DesktopSection(): ReactNode {
+  const os = useMemo(detectOs, []);
+  const windows = (
+    <a key="windows" className="dl-btn dl-btn-primary dl-btn-lg" href={DESKTOP_WINDOWS_URL}>
+      <WindowsIcon /> Download for Windows
+    </a>
+  );
+  const mac = (
+    <a key="mac" className="dl-btn dl-btn-primary dl-btn-lg" href={DESKTOP_MAC_URL}>
+      <AppleIcon /> Download for macOS
+    </a>
+  );
+  const buttons = os === "windows" ? [windows] : os === "mac" ? [mac] : [windows, mac];
+  return (
+    <section className="dl-product" aria-labelledby="desktop-title" data-reveal>
+      <div className="dl-product-heading">
+        <CardIcon path={ICON_DESKTOP} />
+        <p className="land-kicker">Desktop app</p>
+        <h2 id="desktop-title">OpenMouse Desktop</h2>
+        <div className="dl-shot">
+          <img
+            src="/desktop-overview.jpg"
+            alt="The OpenMouse Desktop overview showing three connected mice: Endgame Gear OP1 8K, Keychron G6 HE 8K and WLmouse Beast G"
+            width={1920}
+            height={1080}
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div className="dl-product-details">
+        <p>OpenMouse as a standalone app, no browser required.</p>
+        <ul className="dl-meta">
+          <li>Windows, and macOS on Apple Silicon</li>
+        </ul>
+        <div className="dl-actions">{buttons}</div>
+        <p className="dl-foot">
+          {os === "windows" && <a href={DESKTOP_MAC_URL}>Also for macOS</a>}
+          {os === "mac" && <a href={DESKTOP_WINDOWS_URL}>Also for Windows</a>}
+          <a href={DESKTOP_RELEASES_URL} target="_blank" rel="noreferrer">Release notes</a>
+          <a href={DISCORD_URL} target="_blank" rel="noreferrer">Join Discord</a>
+        </p>
+        <p className="land-note">
+          The desktop app isn't code-signed yet, so Windows and macOS may warn you the first time you open it.
+        </p>
+      </div>
+    </section>
   );
 }
 
@@ -292,8 +341,8 @@ function Downloads(): ReactNode {
         <p className="land-kicker">Get OpenMouse</p>
         <h1 className="land-page-title">Download OpenMouse</h1>
         <p className="land-page-lead">
-          OpenMouse runs in your browser, no install needed. Bridge is an optional helper for the things a
-          browser can't do on its own.
+          OpenMouse runs in your browser, no install needed. You can also get the desktop app, or add Bridge
+          for the things a browser can't do on its own.
         </p>
         <div className="land-page-actions">
           <a className="land-cta" href={APP_URL}>Open the app</a>
@@ -305,42 +354,11 @@ function Downloads(): ReactNode {
 
       <div className="dl-options">
         <Divider seed={33} />
-        <section className="dl-product" aria-labelledby="web-title" data-reveal>
-          <div className="dl-product-heading">
-            <CardIcon path={ICON_BROWSER} />
-            <p className="land-kicker">Web app</p>
-            <h2 id="web-title">OpenMouse</h2>
-          </div>
-          <div className="dl-product-details">
-            <p>The full configurator, right in your browser. Every setting for every supported mouse.</p>
-            <ul className="dl-meta">
-              <li>Chrome, Edge, and other Chromium browsers</li>
-              <li>Nothing to install</li>
-            </ul>
-            <div className="dl-actions">
-              <a className="dl-btn dl-btn-primary" href={APP_URL}>Open the app</a>
-          </div>
-          </div>
-        </section>
-
-        <Divider seed={12} />
-        <BridgeSection launched={bridgeLaunched} downloads={bridgeDownloads} />
+        <DesktopSection />
 
         <Divider seed={47} />
-        <section className="dl-product" aria-labelledby="desktop-title" data-reveal>
-          <div className="dl-product-heading">
-            <CardIcon path={ICON_DESKTOP} />
-            <p className="land-kicker">Desktop app</p>
-            <h2 id="desktop-title">OpenMouse Desktop</h2>
-          </div>
-          <div className="dl-product-details">
-            <p>OpenMouse as a standalone app, no browser required. We'll announce it on Discord first.</p>
-            <div className="dl-actions">
-              <span className="dl-btn dl-btn-disabled" aria-disabled="true">Coming soon</span>
-              <a className="dl-btn" href={DISCORD_URL} target="_blank" rel="noreferrer">Get notified</a>
-          </div>
-          </div>
-        </section>
+        <BridgeSection launched={bridgeLaunched} downloads={bridgeDownloads} />
+
       </div>
     </main>
   );

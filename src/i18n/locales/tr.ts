@@ -590,6 +590,7 @@ export const tr: Record<I18nKey, string> = {
   "chk.verdict.blocked": "Yerel uygulama gerekli",
   "chk.verdict.unknown": "Bilinmiyor",
   "land.download": "İndir",
+  "land.new": "Yeni",
   "land.bridgeKicker": "OPENMOUSE BRIDGE",
   "land.bridgeTitle": "Tarayıcının sunduklarından fazlası mı gerekiyor?",
   "land.bridgeBody": "OpenMouse Bridge, bilgisayarınız için küçük ve ücretsiz bir yardımcı uygulamadır. Razer farelerin Windows’ta yeniden çalışmasını sağlar, OpenMouse’u Firefox’ta kullanmanıza olanak tanır ve bir oyun açıldığında ayarlarınızı otomatik olarak değiştirir.",

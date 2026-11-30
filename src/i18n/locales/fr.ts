@@ -589,6 +589,7 @@ export const fr: Record<I18nKey, string> = {
   "chk.verdict.blocked": "Native only",
   "chk.verdict.unknown": "Unknown",
   "land.download": "Télécharger",
+  "land.new": "Nouveau",
   "land.bridgeKicker": "OPENMOUSE BRIDGE",
   "land.bridgeTitle": "Besoin de plus que le navigateur ?",
   "land.bridgeBody": "OpenMouse Bridge est un petit utilitaire gratuit pour votre ordinateur. Il fait de nouveau fonctionner les souris Razer sous Windows, permet d'utiliser OpenMouse dans Firefox et change vos réglages automatiquement au lancement d'un jeu.",

@@ -589,6 +589,7 @@ const en = {
   "chk.verdict.blocked": "Native only",
   "chk.verdict.unknown": "Unknown",
   "land.download": "Download",
+  "land.new": "New",
   "land.bridgeKicker": "OPENMOUSE BRIDGE",
   "land.bridgeTitle": "Need more than the browser?",
   "land.bridgeBody": "OpenMouse Bridge is a small, free helper for your computer. It gets Razer mice working on Windows again, lets OpenMouse run in Firefox, and switches your settings automatically when a game launches.",

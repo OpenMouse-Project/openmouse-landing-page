@@ -589,6 +589,7 @@ export const ar: Record<I18nKey, string> = {
   "chk.verdict.blocked": "Native only",
   "chk.verdict.unknown": "Unknown",
   "land.download": "تنزيل",
+  "land.new": "جديد",
   "land.bridgeKicker": "OpenMouse Bridge",
   "land.bridgeTitle": "تحتاج أكثر مما يقدمه المتصفح؟",
   "land.bridgeBody": "OpenMouse Bridge أداة مساعدة صغيرة ومجانية لجهازك. تُعيد تشغيل ماوسات Razer على Windows، وتتيح استخدام OpenMouse على Firefox، وتبدّل إعداداتك تلقائيًا عند تشغيل أي لعبة.",

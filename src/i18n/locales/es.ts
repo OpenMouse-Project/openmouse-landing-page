@@ -589,6 +589,7 @@ export const es: Record<I18nKey, string> = {
   "chk.verdict.blocked": "Native only",
   "chk.verdict.unknown": "Unknown",
   "land.download": "Descargar",
+  "land.new": "Nuevo",
   "land.bridgeKicker": "OPENMOUSE BRIDGE",
   "land.bridgeTitle": "¿Necesitas algo más que el navegador?",
   "land.bridgeBody": "OpenMouse Bridge es un pequeño asistente gratuito para tu ordenador. Hace que los ratones Razer vuelvan a funcionar en Windows, permite usar OpenMouse en Firefox y cambia tus ajustes automáticamente cuando se inicia un juego.",
