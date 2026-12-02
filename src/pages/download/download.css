@@ -173,17 +173,25 @@
 
 .dl-foot {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin: 0;
   font-size: 0.82rem;
   color: var(--text-2);
 }
-.dl-foot a {
+.dl-foot a,
+.dl-foot-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
   color: var(--text-2);
   text-decoration: underline;
   text-underline-offset: 3px;
+  cursor: pointer;
 }
-.dl-foot a:hover {
+.dl-foot a:hover,
+.dl-foot-btn:hover {
   color: var(--text-1);
 }
 
