@@ -156,6 +156,7 @@ function LinuxInstallCommand({
 /** Desktop app downloads for Windows, Apple Silicon Macs, and Linux. */
 function DesktopSection(): ReactNode {
   const os = useMemo(detectOs, []);
+  const [linuxOpen, setLinuxOpen] = useState(false);
   const windows = (
     <a key="windows" className="dl-btn dl-btn-primary dl-btn-lg" href={DESKTOP_WINDOWS_URL}>
       <WindowsIcon /> Download for Windows
@@ -167,7 +168,23 @@ function DesktopSection(): ReactNode {
     </a>
   );
   const buttons = os === "windows" ? [windows] : os === "mac" ? [mac] : os === "linux" ? [] : [windows, mac];
-  const showLinuxCommand = os === "linux" || os === null;
+  const otherBuilds: ReactNode[] = [];
+  if (os !== "windows" && os !== null) otherBuilds.push(<a key="windows" href={DESKTOP_WINDOWS_URL}>Windows</a>);
+  if (os !== "mac" && os !== null) otherBuilds.push(<a key="mac" href={DESKTOP_MAC_URL}>macOS</a>);
+  if (os !== "linux" && os !== null) {
+    otherBuilds.push(
+      <button
+        key="linux"
+        type="button"
+        className="dl-foot-btn"
+        aria-expanded={linuxOpen}
+        onClick={() => setLinuxOpen((open) => !open)}
+      >
+        Linux
+      </button>,
+    );
+  }
+  const showLinuxCommand = os === "linux" || os === null || linuxOpen;
   return (
     <section className="dl-product" aria-labelledby="desktop-title" data-reveal>
       <div className="dl-product-heading">
@@ -197,17 +214,15 @@ function DesktopSection(): ReactNode {
           />
         )}
         <p className="dl-foot">
-          {os === "windows" && <a href={DESKTOP_MAC_URL}>Also for macOS</a>}
-          {os === "mac" && <a href={DESKTOP_WINDOWS_URL}>Also for Windows</a>}
-          {os === "linux" && (
+          {otherBuilds.length > 0 && (
             <>
               <span>Also for</span>
-              <a href={DESKTOP_WINDOWS_URL}>Windows</a>
-              <a href={DESKTOP_MAC_URL}>macOS</a>
+              {otherBuilds}
               <span aria-hidden="true">·</span>
             </>
           )}
           <a href={DESKTOP_RELEASES_URL} target="_blank" rel="noreferrer">Release notes</a>
+          <span aria-hidden="true">·</span>
           <a href={DISCORD_URL} target="_blank" rel="noreferrer">Join Discord</a>
         </p>
         <p className="land-note">
