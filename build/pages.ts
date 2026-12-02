@@ -168,6 +168,11 @@ export const REDIRECTS: readonly [from: string, to: string, status: number][] = 
   ["/contribute.html", "https://docs.openmouse.app", 301],
   ["/contribute", "https://docs.openmouse.app", 301],
   [
+    "/desktop/download/install-linux.sh",
+    "https://raw.githubusercontent.com/OpenMouse-Project/Desktop/main/install-linux.sh",
+    302,
+  ],
+  [
     "/bridge/download/install-linux.sh",
     "https://raw.githubusercontent.com/OpenMouse-Project/OpenMouse-Bridge/main/install-linux.sh",
     302,

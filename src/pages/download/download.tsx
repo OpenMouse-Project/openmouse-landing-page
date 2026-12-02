@@ -17,6 +17,8 @@ import { AsciiLine } from "./ascii-line";
 const DESKTOP_RELEASES_URL = "https://github.com/OpenMouse-Project/Desktop/releases/latest";
 const DESKTOP_WINDOWS_URL = `${DESKTOP_RELEASES_URL}/download/OpenMouseDesktopSetup.exe`;
 const DESKTOP_MAC_URL = `${DESKTOP_RELEASES_URL}/download/OpenMouse.dmg`;
+/* build/pages.ts redirects this path to install-linux.sh in the Desktop repo. */
+const DESKTOP_LINUX_INSTALL = "curl -fsSL https://openmouse.app/desktop/download/install-linux.sh | bash";
 const BRIDGE_RELEASES_URL = "https://github.com/OpenMouse-Project/OpenMouse-Bridge/releases/latest";
 const BRIDGE_WINDOWS_URL = `${BRIDGE_RELEASES_URL}/download/OpenMouse-Bridge-windows-x64-setup.exe`;
 const BRIDGE_MAC_URL = `${BRIDGE_RELEASES_URL}/download/OpenMouse-Bridge-macos-universal.dmg`;
@@ -119,7 +121,13 @@ function Divider({ seed }: { seed: number }): ReactNode {
 }
 
 /** The one-line Linux install, with a button that copies it. */
-function LinuxInstallCommand(): ReactNode {
+function LinuxInstallCommand({
+  command,
+  label = "Or install on Linux from a terminal:",
+}: {
+  command: string;
+  label?: string;
+}): ReactNode {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -128,14 +136,14 @@ function LinuxInstallCommand(): ReactNode {
   }, [copied]);
   return (
     <div className="dl-command">
-      <p className="dl-command-label">Or install on Linux from a terminal:</p>
+      <p className="dl-command-label">{label}</p>
       <div className="dl-command-row">
-        <code>{BRIDGE_LINUX_INSTALL}</code>
+        <code>{command}</code>
         <button
           type="button"
           className="dl-command-copy"
           onClick={() => {
-            navigator.clipboard?.writeText(BRIDGE_LINUX_INSTALL).then(() => setCopied(true), () => undefined);
+            navigator.clipboard?.writeText(command).then(() => setCopied(true), () => undefined);
           }}
         >
           {copied ? "Copied" : "Copy"}
@@ -145,7 +153,7 @@ function LinuxInstallCommand(): ReactNode {
   );
 }
 
-/** Desktop app downloads. Releases cover Windows and Apple Silicon Macs; there is no Linux build. */
+/** Desktop app downloads for Windows, Apple Silicon Macs, and Linux. */
 function DesktopSection(): ReactNode {
   const os = useMemo(detectOs, []);
   const windows = (
@@ -158,7 +166,8 @@ function DesktopSection(): ReactNode {
       <AppleIcon /> Download for macOS
     </a>
   );
-  const buttons = os === "windows" ? [windows] : os === "mac" ? [mac] : [windows, mac];
+  const buttons = os === "windows" ? [windows] : os === "mac" ? [mac] : os === "linux" ? [] : [windows, mac];
+  const showLinuxCommand = os === "linux" || os === null;
   return (
     <section className="dl-product" aria-labelledby="desktop-title" data-reveal>
       <div className="dl-product-heading">
@@ -178,12 +187,26 @@ function DesktopSection(): ReactNode {
       <div className="dl-product-details">
         <p>OpenMouse as a standalone app, no browser required.</p>
         <ul className="dl-meta">
-          <li>Windows, and macOS on Apple Silicon</li>
+          <li>Windows, macOS on Apple Silicon, and Linux</li>
         </ul>
-        <div className="dl-actions">{buttons}</div>
+        {buttons.length > 0 && <div className="dl-actions">{buttons}</div>}
+        {showLinuxCommand && (
+          <LinuxInstallCommand
+            command={DESKTOP_LINUX_INSTALL}
+            label={os === "linux" ? "Install on Linux from a terminal:" : "Or install on Linux from a terminal:"}
+          />
+        )}
         <p className="dl-foot">
           {os === "windows" && <a href={DESKTOP_MAC_URL}>Also for macOS</a>}
           {os === "mac" && <a href={DESKTOP_WINDOWS_URL}>Also for Windows</a>}
+          {os === "linux" && (
+            <>
+              <span>Also for</span>
+              <a href={DESKTOP_WINDOWS_URL}>Windows</a>
+              <a href={DESKTOP_MAC_URL}>macOS</a>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
           <a href={DESKTOP_RELEASES_URL} target="_blank" rel="noreferrer">Release notes</a>
           <a href={DISCORD_URL} target="_blank" rel="noreferrer">Join Discord</a>
         </p>
@@ -264,7 +287,7 @@ function BridgeSection({ launched, downloads }: { launched: boolean; downloads: 
             <div className="dl-actions">
               {downloadButtons}
             </div>
-            {showLinuxCommand && <LinuxInstallCommand />}
+            {showLinuxCommand && <LinuxInstallCommand command={BRIDGE_LINUX_INSTALL} />}
             <p className="dl-foot">
               {otherBuilds.length > 0 && (
                 <>
