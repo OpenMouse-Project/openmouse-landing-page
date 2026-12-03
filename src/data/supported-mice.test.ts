@@ -55,6 +55,7 @@ import { MOTOSPEED_PRODUCTS } from "@openmouse/protocol/motospeed";
 import { GEARHUB_PRODUCTS } from "@openmouse/protocol/gearhub";
 import { MCHOSE_A5_GEN1_PRODUCTS } from "@openmouse/protocol/mchose";
 import { SCYROX_PRODUCT_IDS } from "@openmouse/protocol/scyrox";
+import { ANGRY_MIAO_PRODUCTS } from "@openmouse/protocol/angry-miao";
 
 import { MICE, STATUS, type Mouse, type Status } from "./supported-mice.ts";
 
@@ -247,6 +248,8 @@ const PID_UNIVERSE = new Set<number>([
   0x1824, 0x184c,
   // Scyrox V8S wired 0xf515 and Turbo 8K dongle 0xf517 (src/scyrox).
   ...SCYROX_PRODUCT_IDS,
+  // Angry Miao Infinity .100: cable, receiver and Bluetooth (src/angry-miao).
+  ...ANGRY_MIAO_PRODUCTS.keys(),
 ]);
 test("every pinned PID on a coverage claim exists in the protocol registry", () => {
   const withPids: Array<Mouse & { pids: readonly number[] }> = MICE.filter(
