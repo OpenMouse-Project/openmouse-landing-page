@@ -55,6 +55,7 @@ import { MOTOSPEED_PRODUCTS } from "@openmouse/protocol/motospeed";
 import { GEARHUB_PRODUCTS } from "@openmouse/protocol/gearhub";
 import { MCHOSE_A5_GEN1_PRODUCTS } from "@openmouse/protocol/mchose";
 import { SCYROX_PRODUCT_IDS } from "@openmouse/protocol/scyrox";
+import { AM35_PRODUCT_IDS, ANGRY_MIAO_PRODUCTS } from "@openmouse/protocol/angry-miao";
 
 import { MICE, STATUS, type Mouse, type Status } from "./supported-mice.ts";
 
@@ -247,6 +248,8 @@ const PID_UNIVERSE = new Set<number>([
   0x1824, 0x184c,
   // Scyrox V8S wired 0xf515 and Turbo 8K dongle 0xf517 (src/scyrox).
   ...SCYROX_PRODUCT_IDS,
+  // Angry Miao Infinity .100: cable, receiver and Bluetooth (src/angry-miao).
+  ...ANGRY_MIAO_PRODUCTS.keys(),
 ]);
 test("every pinned PID on a coverage claim exists in the protocol registry", () => {
   const withPids: Array<Mouse & { pids: readonly number[] }> = MICE.filter(
@@ -307,6 +310,17 @@ test("LUNA33 records both hardware-verified runtime identities and firmware", ()
   for (const pid of row.pids!) {
     assert.equal(LAMZU_PRODUCTS.get(pid)?.brand, "LunaFury");
     assert.equal(LAMZU_PRODUCTS.get(pid)?.model, row.model);
+  }
+});
+
+test("Infinity .97 and .100R2 stay test needed and pin the read-only driver's ids", () => {
+  for (const [model, family] of [["Infinity .97", "am35"], ["Infinity .100R2", "am30r2"]] as const) {
+    const row = MICE.find((m) => m.brand === "Angry Miao" && m.model === model);
+    assert.ok(row, `${model}: row missing`);
+    assert.equal(row.status, "likely");
+    assert.match(row.note, /not (?:yet )?tested on hardware/i);
+    const driverPids = AM35_PRODUCT_IDS.filter((p) => p.family === family).map((p) => p.productId);
+    assert.deepEqual(row.pids, driverPids);
   }
 });
 
