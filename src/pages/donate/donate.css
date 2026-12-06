@@ -184,3 +184,5 @@ html { scroll-behavior: smooth; }
     transition: none;
   }
 }
+
+.don-kofi-embed { display: block; width: 100%; border: 0; border-radius: 14px; background: transparent; margin-top: 16px; }

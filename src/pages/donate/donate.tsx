@@ -341,35 +341,7 @@ async function loadData(): Promise<{ data: CachedData }> {
   return { data };
 }
 
-const AMOUNTS = [5, 10, 25, 50, 100];
-
-type DonationType = "once" | "monthly";
-
-const SPONSORS_URL = "https://github.com/sponsors/OpenMouse-Project";
-
-// GitHub Sponsors accepts amount/frequency as query params to preselect a
-// tier on their own checkout page. These aren't formally documented as a
-// stable API -- worth re-checking that they still land on the right tier
-// if GitHub ever changes them; degrades to the plain sponsors page if not.
-function sponsorsUrl(type: DonationType, amount: number): string {
-  const params = new URLSearchParams({
-    frequency: type === "monthly" ? "recurring" : "one-time",
-    amount: String(Math.round(amount)),
-  });
-  return `${SPONSORS_URL}?${params.toString()}`;
-}
-
-function LockIcon(): ReactNode {
-  return (
-    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
-      <path fill="currentColor" d="M8 1a2.75 2.75 0 0 0-2.75 2.75V6h-.5A1.75 1.75 0 0 0 3 7.75v5.5C3 14.21 3.79 15 4.75 15h6.5c.96 0 1.75-.79 1.75-1.75v-5.5C13 6.79 12.21 6 11.25 6h-.5V3.75A2.75 2.75 0 0 0 8 1Zm1.5 6.5v4a.75.75 0 0 1-1.5 0v-4a.75.75 0 0 1 1.5 0Zm-4-1h5V3.75a1.25 1.25 0 0 0-2.5 0V6a1 1 0 0 0 0-.25.25.25 0 0 0 .25-.25V3.75a1.25 1.25 0 0 0-2.5 0V5.5a.25.25 0 0 0 .25.25.25.25 0 0 0 0 .25v.5ZM6.25 6V3.75a.75.75 0 0 1 1.5 0V6h-1.5Z" />
-    </svg>
-  );
-}
-
-function formatCurrency(n: number, locale: string): string {
-  return new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
-}
+const KOFI_URL = "https://ko-fi.com/openmouse";
 
 function formatContributions(n: number, locale: string): string {
   return new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en-US").format(n);
@@ -377,9 +349,6 @@ function formatContributions(n: number, locale: string): string {
 
 function DonateApp(): ReactNode {
   const [locale, setLocale] = usePageLocale();
-  const [type, setType] = useState<DonationType>("once");
-  const [amount, setAmount] = useState<number>(10);
-  const [custom, setCustom] = useState("");
   const [data, setData] = useState<CachedData>(() => readCache() ?? defaultData());
   const [error, setError] = useState<string | null>(null);
   const [stale, setStale] = useState(false);
@@ -416,9 +385,6 @@ function DonateApp(): ReactNode {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const customValue = Number(custom);
-  const effectiveAmount = custom.trim() !== "" && Number.isFinite(customValue) && customValue > 0 ? customValue : amount;
-
   return (
     <div className="land-shell don-shell land-shell--marketing">
       <SiteNav locale={locale} onLocale={setLocale} />
@@ -429,7 +395,7 @@ function DonateApp(): ReactNode {
           <h1 className="land-page-title">{t(locale, "don.heroA")} {t(locale, "don.heroB")}</h1>
           <p className="land-page-lead">{t(locale, "don.lead")}</p>
           <div className="land-page-actions">
-            <a className="land-cta" href={sponsorsUrl(type, effectiveAmount)} target="_blank" rel="noreferrer">
+            <a className="land-cta" href={KOFI_URL} target="_blank" rel="noreferrer">
               {t(locale, "don.submit")}
             </a>
             <a className="land-cta-secondary" href="/">{t(locale, "don.skip")}</a>
@@ -450,76 +416,15 @@ function DonateApp(): ReactNode {
           </article>
 
           <article className="land-card don-form-card" data-reveal>
-            <div className="don-field">
-              <span className="don-label">{t(locale, "don.type")}</span>
-              <div className="don-seg" role="tablist" aria-label={t(locale, "don.type")}>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={type === "once"}
-                  className={`don-seg-btn${type === "once" ? " is-on" : ""}`}
-                  onClick={() => setType("once")}
-                >
-                  {t(locale, "don.once")}
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={type === "monthly"}
-                  className={`don-seg-btn${type === "monthly" ? " is-on" : ""}`}
-                  onClick={() => setType("monthly")}
-                >
-                  {t(locale, "don.monthly")}
-                </button>
-              </div>
-            </div>
+            <p className="land-note don-charge">{t(locale, "don.kofiNote")}</p>
 
-            <div className="don-field">
-              <span className="don-label">{t(locale, "don.amount")}</span>
-              <div className="don-amounts">
-                {AMOUNTS.map((amt) => (
-                  <button
-                    key={amt}
-                    type="button"
-                    className={`don-amount${amount === amt && custom.trim() === "" ? " is-on" : ""}`}
-                    aria-pressed={amount === amt && custom.trim() === ""}
-                    onClick={() => { setAmount(amt); setCustom(""); }}
-                  >
-                    ${amt}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="don-field">
-              <span className="don-label">{t(locale, "don.custom")}</span>
-              <div className="don-custom">
-                <span className="don-currency">$</span>
-                <input
-                  type="number"
-                  min="1"
-                  placeholder={t(locale, "don.customPh")}
-                  value={custom}
-                  onInput={(event) => setCustom((event.target as HTMLInputElement).value)}
-                />
-              </div>
-            </div>
-
-            <p className="land-note don-charge">
-              {type === "once"
-                ? tp(locale, "don.chargeOnce", { v: formatCurrency(effectiveAmount, locale) })
-                : tp(locale, "don.chargeMonthly", { v: formatCurrency(effectiveAmount, locale) })}
-            </p>
-
-            <a
-              className="land-cta don-submit"
-              href={sponsorsUrl(type, effectiveAmount)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <LockIcon />
-              {t(locale, "don.submit")}
-            </a>
+            <iframe
+              className="don-kofi-embed"
+              src="https://ko-fi.com/openmouse/?hidefeed=true&widget=true&embed=true&preview=true"
+              title="Support OpenMouse on Ko-fi"
+              height={712}
+              loading="lazy"
+            />
           </article>
         </section>
 
