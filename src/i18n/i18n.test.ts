@@ -38,7 +38,7 @@ test("Turkish is selectable and loads the public website copy", async () => {
   assert.equal(t("tr", "faq.title"), "Sık sorulan sorular");
   assert.equal(t("tr", "supp.title"), "Desteklenen cihazlar");
   assert.equal(tp("tr", "chk.testing", { n: 2, s: "s" }), "2 cihaz test ediliyor…");
-  assert.equal(tp("tr", "don.chargeMonthly", { v: "$5" }), "GitHub Sponsors üzerinden her ay $5 bağış yapacaksınız.");
+  assert.equal(t("tr", "don.submit"), "Ko-fi üzerinden destek ol");
 });
 
 test("Turkish templates preserve substitution values without English plural suffixes", () => {
