@@ -37,7 +37,6 @@ html { scroll-behavior: smooth; }
   font-size: 0.78rem;
 }
 
-.don-form-card { gap: 1.1rem; }
 
 .don-field { display: flex; flex-direction: column; gap: 0.5rem; }
 .don-label {
@@ -111,7 +110,7 @@ html { scroll-behavior: smooth; }
 }
 .don-custom input::placeholder { color: color-mix(in srgb, var(--land-dim) 68%, transparent); }
 
-.don-charge { font-size: 0.85rem; color: var(--land-dim); }
+.don-charge { font-size: 1rem; line-height: 1.6; color: var(--land-dim); }
 
 .don-submit { justify-content: center; width: 100%; }
 
@@ -185,4 +184,55 @@ html { scroll-behavior: smooth; }
   }
 }
 
-.don-kofi-embed { display: block; width: 100%; border: 0; border-radius: 14px; background: transparent; margin-top: 16px; }
+
+/* Single donate card */
+.don-cards { display: block; max-width: 880px; margin-inline: auto; }
+.don-main-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: clamp(1.4rem, 4vw, 2.4rem);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(95 207 134 / 0.10), transparent 60%),
+    var(--land-card, #121315);
+}
+.don-main-card > *:not(.don-ascii) { position: relative; z-index: 1; margin: 0; }
+.don-ascii {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  margin: 0;
+  font: 12px/1.15 ui-monospace, "SF Mono", Menlo, monospace;
+  color: #5fcf86;
+  opacity: 0.38;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to left, #000 20%, transparent 90%), linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to left, #000 20%, transparent 90%), linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+.don-head { display: flex; align-items: center; gap: 1rem; }
+.don-head h2 { margin: 0 0 0.15rem; font-size: 1.35rem; }
+.don-main-card .don-callout {
+  padding: 1.1rem 1.3rem;
+  border: 1px solid rgb(95 207 134 / 0.28);
+  border-left-width: 3px;
+  border-radius: 12px;
+  background: rgb(95 207 134 / 0.06);
+  color: var(--land-text);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.don-main-card .don-submit { min-height: 54px; font-size: 1.02rem; }
+.don-fine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  color: var(--land-dim);
+  font-size: 0.85rem;
+}

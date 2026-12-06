@@ -347,6 +347,39 @@ function formatContributions(n: number, locale: string): string {
   return new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en-US").format(n);
 }
 
+// Decorative ASCII glow for the donate card corner; deterministic so SSR and
+// client output match and it never reshuffles between renders.
+const ASCII_GLOW = (() => {
+  const ramp = " .:-=+*#%@";
+  const rows = 8;
+  const cols = 58;
+  let seed = 11;
+  const rand = (): number => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const lines: string[] = [];
+  for (let r = 0; r < rows; r++) {
+    let line = "";
+    for (let c = 0; c < cols; c++) {
+      const dx = (c - cols * 0.86) / (cols * 0.45);
+      const dy = (r - rows * 0.4) / (rows * 0.6);
+      const v = Math.exp(-(dx * dx + dy * dy)) * (0.7 + 0.3 * rand()) * (0.8 + 0.2 * Math.sin(r * 0.9));
+      line += ramp[Math.floor(Math.min(1, v) * (ramp.length - 1))];
+    }
+    lines.push(line);
+  }
+  return lines.join("\n");
+})();
+
+function HeartIcon(): ReactNode {
+  return (
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <path fill="currentColor" d="M8 14.25s-5.5-3.4-5.5-7.3A3.2 3.2 0 0 1 8 4.9a3.2 3.2 0 0 1 5.5 2.05c0 3.9-5.5 7.3-5.5 7.3Z" />
+    </svg>
+  );
+}
+
 function DonateApp(): ReactNode {
   const [locale, setLocale] = usePageLocale();
   const [data, setData] = useState<CachedData>(() => readCache() ?? defaultData());
@@ -403,28 +436,28 @@ function DonateApp(): ReactNode {
         </header>
 
         <section className="land-section land-grid land-grid--two don-cards" aria-label="Support options">
-          <article className="land-card" data-reveal>
-            <span className="don-avatar-wrap">
-              <img className="don-avatar" src="/favicon-dark.svg" alt="" width={64} height={64} />
-            </span>
-            <h2>{t(locale, "don.profileTitle")}</h2>
-            <p className="don-role">{t(locale, "don.profileRole")}</p>
+          <article className="land-card don-main-card" data-reveal>
+            <pre className="don-ascii" aria-hidden="true">{ASCII_GLOW}</pre>
+            <header className="don-head">
+              <span className="don-avatar-wrap">
+                <img className="don-avatar" src="/favicon-dark.svg" alt="" width={64} height={64} />
+              </span>
+              <div>
+                <h2>{t(locale, "don.profileTitle")}</h2>
+                <p className="don-role">{t(locale, "don.profileRole")}</p>
+              </div>
+            </header>
             <p>{t(locale, "don.profileB1")}</p>
             <p>{t(locale, "don.profileB2")}</p>
-            <p className="don-thanks">{t(locale, "don.thanks")}</p>
-            <p className="don-optional">{t(locale, "don.optional")}</p>
-          </article>
-
-          <article className="land-card don-form-card" data-reveal>
-            <p className="land-note don-charge">{t(locale, "don.kofiNote")}</p>
-
-            <iframe
-              className="don-kofi-embed"
-              src="https://ko-fi.com/openmouse/?hidefeed=true&widget=true&embed=true&preview=true"
-              title="Support OpenMouse on Ko-fi"
-              height={712}
-              loading="lazy"
-            />
+            <p className="don-callout">{t(locale, "don.kofiNote")}</p>
+            <a className="land-cta don-submit" href={KOFI_URL} target="_blank" rel="noreferrer">
+              <HeartIcon />
+              {t(locale, "don.submit")}
+            </a>
+            <p className="don-fine">
+              <span>{t(locale, "don.thanks")}</span>
+              <span>{t(locale, "don.optional")}</span>
+            </p>
           </article>
         </section>
 
