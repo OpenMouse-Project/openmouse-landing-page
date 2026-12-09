@@ -94,6 +94,8 @@ const DRIVER_BRANDS = new Set<string>([
   "crdrako",
   "lunafury",
   "vxe",
+  // AQIRYS Polaris runs the CompX OEM protocol of the Redragon M719 client.
+  "aqirys",
   // Noir Gear's M2-NEX runs the K-snake X11 protocol (src/ksnake).
   "noir gear",
 ]);
