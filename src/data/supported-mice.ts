@@ -225,6 +225,8 @@ export const MICE: Mouse[] = [
     pids: [0xa09f],
     note: "Holtek E-Signal firmware (VID 0x04d9). Read-only driver open in mouse-protocol: polling rate and active profile over the 8-byte feature frame; DPI needs a capture of the vendor app" },
 
+  { brand: "AQIRYS",   model: "Polaris",                status: "pr",        req: 1,
+    note: "CompX OEM tool (VID 0x25a7, cable 0xfa0c, 2.4 GHz receiver 0xfa0f). Driver open in mouse-protocol (#397); DPI writes and writes over the receiver still need hardware checks" },
   { brand: "AJAZZ",    model: "NJ07 MC",     status: "pr",        req: 0,
     pids: [0x2167],
     note: "Vendor WebHID panel protocol (VID 0xa8a4 wired, 0xa8a5 dongle). Driver open in mouse-protocol: DPI stages, polling rate, sleep timer and scroll direction. Written from the vendor panel's code only, not yet run on hardware" },
