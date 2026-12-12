@@ -56,6 +56,10 @@ import { GEARHUB_PRODUCTS } from "@openmouse/protocol/gearhub";
 import { MCHOSE_A5_GEN1_PRODUCTS } from "@openmouse/protocol/mchose";
 import { SCYROX_PRODUCT_IDS } from "@openmouse/protocol/scyrox";
 import { AM35_PRODUCT_IDS, ANGRY_MIAO_PRODUCTS } from "@openmouse/protocol/angry-miao";
+import {
+  ROCCAT_KONE_PRO_AIR_WIRED_PID,
+  ROCCAT_KONE_PRO_AIR_WIRELESS_PID,
+} from "@openmouse/protocol/roccat";
 
 import { MICE, STATUS, type Mouse, type Status } from "./supported-mice.ts";
 
@@ -252,6 +256,8 @@ const PID_UNIVERSE = new Set<number>([
   ...SCYROX_PRODUCT_IDS,
   // Angry Miao Infinity .100: cable, receiver and Bluetooth (src/angry-miao).
   ...ANGRY_MIAO_PRODUCTS.keys(),
+  // ROCCAT Kone Pro Air: Stellar Wireless dongle 0x2c8e and cable 0x2c92 (src/roccat).
+  ROCCAT_KONE_PRO_AIR_WIRELESS_PID, ROCCAT_KONE_PRO_AIR_WIRED_PID,
 ]);
 test("every pinned PID on a coverage claim exists in the protocol registry", () => {
   const withPids: Array<Mouse & { pids: readonly number[] }> = MICE.filter(
