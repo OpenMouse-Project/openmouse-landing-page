@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { AQIRYS_POLARIS_PRODUCT_IDS } from "@openmouse/protocol/redragon";
 import { DEVICE_DRIVERS } from "@openmouse/protocol/drivers/registry";
 import { ATK_COMPX_PRODUCT_IDS } from "@openmouse/protocol/drivers/atk/products";
 import { WLMOUSE_PRODUCTS, GLORIOUS_PRODUCTS, GLORIOUS_CLASSIC_PRODUCTS } from "@openmouse/protocol/drivers/vendors";
@@ -122,6 +123,7 @@ test("supported / PR / quickwin claims require a registered driver brand", () =>
 // is exempt. The moment the protocol pins those PIDs, the row is flipped to
 // "supported" and this check proves the PIDs are real.
 const PID_UNIVERSE = new Set<number>([
+  ...AQIRYS_POLARIS_PRODUCT_IDS,
   ...BITMOUSE_PRODUCT_IDS,
   ...WLMOUSE_PRODUCTS.keys(),
   ...LAMZU_PRODUCTS.keys(),
