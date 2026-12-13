@@ -177,8 +177,11 @@ export const MICE: Mouse[] = [
   { brand: "Logitech", model: "M171 Wireless",          status: "driver",    req: 1,
     note: "Basic optical - no HID++ control channel exposed" },
 
-  { brand: "Roccat", model: "Kone Pro Air",             status: "driver",    req: 89,
-    note: "Roccat Swarm / AIMO protocol - not implemented" },
+  { brand: "Roccat", model: "Kone Pro Air",             status: "supported", req: 89,
+    pids: [0x2c8e, 0x2c92],
+    note: "PIDs 0x2c8e (Stellar Wireless dongle) / 0x2c92 (cable) in the ROCCAT driver - DPI stages, polling rate, lift-off distance, angle snapping, debounce, both lighting zones and the active profile; verified on hardware (mouse firmware 4.32, dongle 4.19)" },
+  { brand: "Roccat", model: "Kone XP",                  status: "supported", req: 0,
+    note: "Wired 0x2c8b in the ROCCAT Kone XP driver (mouse-protocol #372) - DPI stages, polling rate and button remapping, tested on hardware (firmware 1.09). No PID pinned here yet: this table's protocol dependency predates the Kone XP driver" },
   { brand: "Roccat", model: "Kone XP Air",              status: "driver",    req: 8,
     note: "Roccat AIMO protocol - not implemented" },
   { brand: "Roccat", model: "Tyon",                     status: "driver",    req: 3,
