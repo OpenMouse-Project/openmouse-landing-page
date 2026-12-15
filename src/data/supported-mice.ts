@@ -749,7 +749,7 @@ export const MICE: Mouse[] = [
     note: "ATK firmware device id 2,83 (PAW3395). Cable 0x373b:0x1115 and NearLink receiver 0x373b:0x10c9 verified on hardware with mouse firmware 1.20 and 1.30: DPI, polling up to 1K, lift-off, debounce, sleep, Motion Sync, ripple, straight-line correction and sensor mode. Sensor Rotation is read-only" },
   { brand: "ATK", model: "A9 Plus 2.0+",                 status: "supported", req: 0,
     pids: [0x1263, 0x1216],
-    note: "PAW3395 Ultra per owner (vendor catalogue labels PID 0x1263 PAW3950Ultra; reads do not identify the chip, so the narrower 100-30000 DPI range in 50 steps is used). BITMOUSE driver: wired 0x373b:0x1263 and shared NearLink receiver 0x373b:0x1216 (paired mouse must identify as 2,13). Verified on hardware reads: one 800 DPI stage at 1000 Hz, mouse firmware 1.0.14 and receiver 1.0.20" },
+    note: "PAW3950 Ultra (owner-confirmed; vendor catalogue labels PID 0x1263 / CID-MID 2,13 PAW3950Ultra - the same A9 Plus NK name is also sold with PAW3395Ultra at PID 0x1224 / 2,4, a separate revision the driver discriminates by PID + CID/MID). BITMOUSE driver: wired 0x373b:0x1263 and shared NearLink receiver 0x373b:0x1216 (paired mouse must identify as 2,13). DPI range 10-42000 stepped 10/50/100. Verified on hardware reads: one 800 DPI stage at 1000 Hz, mouse firmware 1.0.14 and receiver 1.0.20" },
   { brand: "ATK", model: "VXE Mad R Major",             status: "likely",    req: 6,
     note: "ATK driver (0x373b) likely covers - needs hardware test" },
   { brand: "ATK", model: "ZERO",                        status: "supported", req: 1,
