@@ -113,6 +113,16 @@ export const PAGES: readonly PageSpec[] = [
     sitemap: { priority: 0.7, changefreq: "monthly" },
   },
   {
+    file: "brands.html",
+    path: "/brands",
+    entry: "/src/pages/brands/brands.tsx",
+    title: "For Brands - OpenMouse",
+    description:
+      "Partner with OpenMouse for Day-1 official hardware support, white-label WebHID configurators, and ongoing lineup maintenance.",
+    socialTitle: "OpenMouse for brands",
+    sitemap: { priority: 0.7, changefreq: "monthly" },
+  },
+  {
     file: "faq.html",
     path: "/faq",
     entry: "/src/pages/faq/faq.tsx",
