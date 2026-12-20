@@ -72,6 +72,7 @@ export function SiteFooter({ locale }: { locale: InterfaceLocale }): ReactNode {
             <h3>{t(locale, "foot.product")}</h3>
             <a href={APP_URL}>{t(locale, "land.openApp")}</a>
             <a href="/download">{t(locale, "land.download")}<span className="land-footer-tag">{"Desktop"}</span></a>
+            <a href="/brands">{t(locale, "foot.brands")}</a>
             <a href="/donate">{t(locale, "land.donate")}</a>
             <a href="https://docs.openmouse.app">{t(locale, "don.contribute")}</a>
           </nav>
