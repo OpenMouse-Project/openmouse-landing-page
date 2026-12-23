@@ -890,8 +890,9 @@ export const MICE: Mouse[] = [
   { brand: "Ninjutso", model: "TEN",                    status: "supported", req: 1,
     pids: [0xe020, 0xea01],
     note: "PIDs 0xe020/0xea01 in Ninjutso driver" },
-  { brand: "Ninjutso", model: "Sora",                   status: "likely",    req: 5,
-    note: "Driver covers Sora V2/V3; original Sora PID not listed - needs test" },
+  { brand: "Ninjutso", model: "Sora",                   status: "supported", req: 5,
+    pids: [0x5b2f],
+    note: "Original 2022 Sora (XCTECH VID 0x248a, model tag M108). Settings work through the 2.4 GHz receiver and the USB cable; the mouse reports only its DPI, polling rate and stage colours" },
 
   { brand: "Teevolution", model: "Terra Pro",           status: "supported", req: 1,
     pids: [0xf520, 0xf523, 0xf5bb, 0xf522],
