@@ -31,11 +31,11 @@ function CodeSigningPolicy(): ReactNode {
         <ul>
           <li>
             Committers and reviewers:{" "}
-            <a href={MAINTAINER_URL}>Radek Ocenas (@snekxs)</a>
+            <a href={MAINTAINER_URL}>@snekxs</a>
           </li>
           <li>
             Approvers:{" "}
-            <a href={MAINTAINER_URL}>Radek Ocenas (@snekxs)</a>
+            <a href={MAINTAINER_URL}>@snekxs</a>
           </li>
         </ul>
       </LegalSection>
