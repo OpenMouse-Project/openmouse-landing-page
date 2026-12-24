@@ -48,6 +48,7 @@ import { INCOTT_PRODUCT_IDS } from "@openmouse/protocol/incott";
 import { VAXEE_PRODUCT_IDS } from "@openmouse/protocol/vaxee";
 import { RYUNIX_PRODUCT_IDS } from "@openmouse/protocol/ryunix";
 import { DELUX_PRODUCT_IDS } from "@openmouse/protocol/delux";
+import { KMART_PRODUCT_IDS } from "@openmouse/protocol/kmart";
 import { DAREU_PRODUCT_IDS } from "@openmouse/protocol/dareu";
 import { REDRAGON_PRODUCT_IDS } from "@openmouse/protocol/redragon";
 import { RAPOO_PRODUCT_IDS } from "@openmouse/protocol/rapoo";
@@ -225,6 +226,8 @@ const PID_UNIVERSE = new Set<number>([
   ...RYUNIX_PRODUCT_IDS,
   // Delux M800 Mini — wireless 0xfa60 and wired 0xfa55 links (src/delux).
   ...DELUX_PRODUCT_IDS,
+  // XCTECH receiver 0x5b2f and cable 0x5b2e, shared by the original Ninjutso Sora (src/kmart).
+  ...KMART_PRODUCT_IDS,
   // Dareu A950 PRO Mg — wired direct 0x1117 and TM265 receiver 0x1114
   // (src/dareu).
   ...DAREU_PRODUCT_IDS,
