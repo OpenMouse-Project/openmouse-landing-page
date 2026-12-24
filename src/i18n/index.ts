@@ -863,6 +863,7 @@ const en = {
   "don.rights": "© {year} OpenMouse Project. All rights reserved.",
   "don.privacy": "Privacy Policy",
   "don.terms": "Terms of Service",
+  "don.codeSigning": "Code signing policy",
   "don.created": "Created with ❤️ by",
   "don.theCommunity": "the community",
   "don.and": "and",

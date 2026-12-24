@@ -397,6 +397,9 @@ function Downloads(): ReactNode {
         <Divider seed={47} />
         <BridgeSection launched={bridgeLaunched} downloads={bridgeDownloads} />
 
+        <p className="dl-policy">
+          <a href="/code-signing-policy">Code signing policy</a>
+        </p>
       </div>
     </main>
   );

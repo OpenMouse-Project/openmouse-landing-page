@@ -262,3 +262,17 @@
 .dl-install .land-note a:hover {
   color: var(--text-1);
 }
+
+.dl-policy {
+  margin: 8px 24px 48px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.dl-policy a {
+  color: var(--text-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.dl-policy a:hover {
+  color: var(--accent);
+}

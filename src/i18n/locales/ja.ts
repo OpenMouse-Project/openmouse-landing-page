@@ -866,6 +866,7 @@ export const ja: Record<I18nKey, string> = {
   "don.rights": "© {year} OpenMouse Project. All rights reserved.",
   "don.privacy": "プライバシーポリシー",
   "don.terms": "利用規約",
+  "don.codeSigning": "Code signing policy",
   "don.created": "❤️を込めて作成：",
   "don.theCommunity": "コミュニティ",
   "don.and": "と",

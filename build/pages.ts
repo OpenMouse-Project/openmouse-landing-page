@@ -166,6 +166,16 @@ export const PAGES: readonly PageSpec[] = [
       "The terms that govern your use of the OpenMouse website - the open-source license, as-is software, acceptable use, user content, and donations.",
     sitemap: { priority: 0.3, changefreq: "yearly" },
   },
+  {
+    file: "code-signing-policy.html",
+    path: "/code-signing-policy",
+    entry: "/src/pages/legal/code-signing-policy.tsx",
+    title: "Code signing policy - OpenMouse",
+    description:
+      "How OpenMouse signs desktop downloads: SignPath Foundation attribution, team roles, and the privacy statement for signed installers.",
+    prerender: true,
+    sitemap: { priority: 0.3, changefreq: "yearly" },
+  },
 ];
 
 export const REDIRECTS: readonly [from: string, to: string, status: number][] = [

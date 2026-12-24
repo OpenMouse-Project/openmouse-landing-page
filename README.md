@@ -16,7 +16,7 @@ the [openmouse](https://github.com/OpenMouse-Project/openmouse) repo's
 | `/check` | `src/pages/check/` (WebHID compatibility checker) |
 | `/faq` | `src/pages/faq/` |
 | `/donate` | `src/pages/donate/` |
-| `/privacy`, `/terms` | `src/pages/legal/` |
+| `/privacy`, `/terms`, `/code-signing-policy` | `src/pages/legal/` |
 | `/blog`, `/blog/<post>` | `src/pages/blog/` renders `content/blog/*.md` |
 
 There are no hand-written `.html` files. Each page's title, description and

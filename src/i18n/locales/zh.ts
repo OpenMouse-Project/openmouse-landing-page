@@ -866,6 +866,7 @@ export const zh: Record<I18nKey, string> = {
   "don.rights": "© {year} OpenMouse Project。保留所有权利。",
   "don.privacy": "隐私政策",
   "don.terms": "服务条款",
+  "don.codeSigning": "Code signing policy",
   "don.created": "由",
   "don.theCommunity": "社区",
   "don.and": "和",
