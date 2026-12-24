@@ -85,6 +85,7 @@ export function SiteFooter({ locale }: { locale: InterfaceLocale }): ReactNode {
             <a href="https://github.com/OpenMouse-Project/openmouse/discussions" target="_blank" rel="noreferrer">{t(locale, "don.discussions")}</a>
             <a href="/privacy">{t(locale, "don.privacy")}</a>
             <a href="/terms">{t(locale, "don.terms")}</a>
+            <a href="/code-signing-policy">{t(locale, "don.codeSigning")}</a>
           </nav>
 
           <div className="land-footer-col">
@@ -117,6 +118,7 @@ export function SiteFooter({ locale }: { locale: InterfaceLocale }): ReactNode {
             </a>
             <a href="/terms">{t(locale, "don.terms")}</a>
             <a href="/privacy">{t(locale, "don.privacy")}</a>
+            <a href="/code-signing-policy">{t(locale, "don.codeSigning")}</a>
           </p>
         </div>
       </div>

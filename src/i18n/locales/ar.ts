@@ -866,6 +866,7 @@ export const ar: Record<I18nKey, string> = {
   "don.rights": "© {year} مشروع OpenMouse. جميع الحقوق محفوظة.",
   "don.privacy": "سياسة الخصوصية",
   "don.terms": "شروط الخدمة",
+  "don.codeSigning": "Code signing policy",
   "don.created": "صُنع بـ ❤️ بواسطة",
   "don.theCommunity": "المجتمع",
   "don.and": "و",

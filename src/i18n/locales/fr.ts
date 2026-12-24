@@ -866,6 +866,7 @@ export const fr: Record<I18nKey, string> = {
   "don.rights": "© {year} OpenMouse Project. Tous droits réservés.",
   "don.privacy": "Politique de confidentialité",
   "don.terms": "Conditions d'utilisation",
+  "don.codeSigning": "Code signing policy",
   "don.created": "Créé avec ❤️ par",
   "don.theCommunity": "la communauté",
   "don.and": "et",
