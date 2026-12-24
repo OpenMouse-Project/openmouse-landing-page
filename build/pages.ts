@@ -172,7 +172,7 @@ export const PAGES: readonly PageSpec[] = [
     entry: "/src/pages/legal/code-signing-policy.tsx",
     title: "Code signing policy - OpenMouse",
     description:
-      "How OpenMouse signs desktop downloads: SignPath Foundation attribution, team roles, and the privacy statement for signed installers.",
+      "How OpenMouse signs OpenMouse Desktop Windows builds: SignPath Foundation attribution, team roles, and the privacy statement for signed installers.",
     prerender: true,
     sitemap: { priority: 0.3, changefreq: "yearly" },
   },

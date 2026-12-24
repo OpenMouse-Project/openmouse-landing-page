@@ -15,8 +15,8 @@ function CodeSigningPolicy(): ReactNode {
       updated="December 24, 2026"
     >
       <p className="land-legal-intro">
-        This policy describes how OpenMouse signs the desktop app and Bridge
-        installers published from the project's download and release pages.
+        This policy describes how OpenMouse signs the OpenMouse Desktop Windows
+        builds published from the project's download and release pages.
       </p>
 
       <LegalSection heading="SignPath Foundation">

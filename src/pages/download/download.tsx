@@ -226,7 +226,9 @@ function DesktopSection(): ReactNode {
           <a href={DISCORD_URL} target="_blank" rel="noreferrer">Join Discord</a>
         </p>
         <p className="land-note">
-          The desktop app isn't code-signed yet, so Windows and macOS may warn you the first time you open it.
+          Windows builds are code-signed via SignPath Foundation (
+          <a href="/code-signing-policy">Code signing policy</a>
+          ). macOS builds aren't notarized yet, so macOS may warn you the first time you open it.
         </p>
       </div>
     </section>
@@ -396,10 +398,6 @@ function Downloads(): ReactNode {
 
         <Divider seed={47} />
         <BridgeSection launched={bridgeLaunched} downloads={bridgeDownloads} />
-
-        <p className="dl-policy">
-          <a href="/code-signing-policy">Code signing policy</a>
-        </p>
       </div>
     </main>
   );
