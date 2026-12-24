@@ -1129,6 +1129,9 @@ export const MICE: Mouse[] = [
   { brand: "K-snake",     model: "X11",               status: "supported", req: 1,
     pids: [0x2255],
     note: "VID 0xA8A4 (USB) / 0xA8A5 (2.4G) PID 0x2255 - 0x55-framed output-report protocol, verified on retail dongle hardware (FW 2.1.7)" },
+  { brand: "Evofox", model: "Shadow X Pro", status: "supported", req: 3,
+    pids: [0x2255],
+    note: "2.4 GHz receiver (A8A5:2255), shared K-snake X11 protocol. Choose EvoFox Shadow X Pro in Overview for five stages at 200 to 6400 DPI. Wired mode unverified." },
   { brand: "Noir Gear",   model: "M2-NEX",            status: "supported", req: 0,
     note: "K-snake X11 protocol (PID 0x2255, shared with the X11), identified by its \"M2-NEX\" product name" },
 
@@ -1404,8 +1407,6 @@ export const MICE: Mouse[] = [
     note: "Wired and wireless" },
   { brand: "EVGA", model: "X12", status: "pending", req: 0,
     note: "Wired USB" },
-  { brand: "Evofox", model: "Shadow X Pro", status: "pending", req: 3,
-    note: "Wired and wireless" },
   { brand: "Evofox", model: "Banshee 3", status: "pending", req: 2,
     note: "Wired and wireless" },
   { brand: "Evofox", model: "Banshee", status: "pending", req: 1,
