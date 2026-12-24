@@ -60,7 +60,9 @@ function CodeSigningPolicyPage(): ReactNode {
   return (
     <div className="land-shell">
       <SiteNav locale={locale} onLocale={setLocale} />
-      <CodeSigningPolicy />
+      <div lang="en" dir="ltr">
+        <CodeSigningPolicy />
+      </div>
       <SiteFooter locale={locale} />
     </div>
   );
