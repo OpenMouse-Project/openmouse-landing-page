@@ -103,6 +103,8 @@ const DRIVER_BRANDS = new Set<string>([
   "aqirys",
   // Noir Gear's M2-NEX runs the K-snake X11 protocol (src/ksnake).
   "noir gear",
+  // EvoFox Shadow X Pro uses the K-snake driver on its 2.4 GHz receiver.
+  "evofox",
 ]);
 
 test("supported / PR / quickwin claims require a registered driver brand", () => {
