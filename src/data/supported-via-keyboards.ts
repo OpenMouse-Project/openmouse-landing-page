@@ -105,6 +105,7 @@ const ROWS: ReadonlyArray<readonly [string, string, ...number[]]> = [
   ["AKB", "vero", 0x5645],
   ["Akko", "5108", 0x000d],
   ["Akko", "ACR87", 0x0010],
+  ["Akko", "Midnight 5087S QMK", 0x000c],
   ["Akko", "Top40", 0x000e],
   ["Alabahuy", "Kamigakushi", 0x0765],
   ["Alabahuy", "ORBA", 0x0769],
