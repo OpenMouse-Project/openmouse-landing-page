@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: update-protocol-dependencies
@@ -18,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.PROTOCOL_UPDATE_TOKEN || github.token }}
 
       - uses: actions/setup-node@v7
         with:
@@ -52,13 +55,31 @@ jobs:
           npm run check
           npm audit --audit-level=high
 
-      - name: Commit verified update
+      - name: Open or update pull request
         if: steps.protocol.outputs.changed == 'true'
         env:
+          GH_TOKEN: ${{ secrets.PROTOCOL_UPDATE_TOKEN || github.token }}
           VERSION: ${{ steps.protocol.outputs.version }}
         run: |
+          set -euo pipefail
+
+          branch="chore/bump-protocol"
+          title="chore(protocol): bump @openmouse/protocol to $VERSION"
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
           git add package.json package-lock.json
-          git commit -m "chore(protocol): bump @openmouse/protocol to $VERSION"
-          git push
+          git commit -m "$title"
+          git push --force origin "$branch"
+
+          pr_number=$(gh pr list --head "$branch" --state open --json number -q '.[0].number // empty')
+          if [[ -n "$pr_number" ]]; then
+            gh pr edit "$pr_number" --title "$title"
+          else
+            gh pr create \
+              --base main \
+              --head "$branch" \
+              --title "$title" \
+              --body "Automated bump of \`@openmouse/protocol\` to \`$VERSION\`. Verified with \`npm run check\` and \`npm audit --audit-level=high\`."
+          fi
